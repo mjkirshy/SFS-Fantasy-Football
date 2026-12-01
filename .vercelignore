@@ -1,0 +1,6 @@
+scripts/
+tests/
+requirements.txt
+README.md
+*.xlsx
+.venv/

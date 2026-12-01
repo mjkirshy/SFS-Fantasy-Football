@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SFS Fantasy Football | Season analytics</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+<small>SFS FANTASY FOOTBALL / SEASON ANALYTICS</small>
+<h1>Season analytics</h1>
+<p id="season-summary">Loading season data…</p>
+</header>
+<p id="load-status" role="status" style="padding: 1rem">Loading dashboard…</p>
+<main hidden>
+<nav id="views" class="tabs" aria-label="Dashboard views"></nav>
+<section id="progression">
+<div class="tabs" id="tabs" role="group" aria-label="Chart metric">
+</div>
+<div class="layout">
+<section class="panel">
+<div class="charthead">
+<h2 id="charttitle"></h2>
+<div class="muted" id="description">
+</div>
+</div>
+<div id="chart">
+</div>
+<div class="hint">Hover over any data point for its weekly record, scoring and rank. Click a line or a team name to highlight it. Click again to deselect.
+</div>
+<div class="summary" id="summary">
+</div>
+</section>
+<aside class="panel sidebar">
+<div class="sidehead">
+<h2>Teams</h2>
+<button class="smallbtn" id="reset">Show all</button>
+</div>
+<div class="muted">Click to highlight one or more teams. Other lines fade into the background.
+</div>
+<input id="search" placeholder="Search team or owner" aria-label="Search teams">
+<select id="conference" aria-label="Filter teams by conference">
+<option value="">All conferences</option>
+<option>East</option>
+<option>North</option>
+<option>South</option>
+<option>West</option>
+</select>
+<div id="selection" class="selection muted" aria-live="polite">
+</div>
+<div class="teamlist" id="teams">
+</div>
+</aside>
+</div>
+</section>
+<section id="analytics" hidden>
+<div class="panel analytics-panel">
+<div class="analytics-head"><div><h2 id="a-title"></h2><p id="a-description" class="muted"></p></div><div class="analytics-controls"><input id="a-search" placeholder="Search teams or owners" aria-label="Search analytics teams"><select id="a-conf" aria-label="Filter analytics conference"><option value="">All conferences</option><option>East</option><option>North</option><option>South</option><option>West</option></select></div></div>
+<div id="a-options"></div><div id="a-cards" class="analytics-cards"></div><div id="a-content"></div>
+</div>
+</section>
+<div class="foot">Source: weekly SFS results CSV files. Rankings are calculated league-wide each week. Record rankings use win percentage (ties count as half a win), then cumulative points; exact ties, if any, by owner name.
+</div>
+</main>
+<script src="vendor/plotly.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
