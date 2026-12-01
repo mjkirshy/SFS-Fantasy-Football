@@ -1,6 +1,6 @@
 # SFS Fantasy Football — Season Analytics
 
-Static, client-side dashboard. No framework, API, database, credentials, npm install, or build step. All seven views use the same raw data and bundled Plotly library. The initial dataset contains 40 teams and Weeks 1–12.
+Static, client-side dashboard. No framework, API, database, credentials, npm install, or build step. All eleven views use the same raw data and bundled Plotly library. The initial dataset contains 40 teams and Weeks 1–12.
 
 ## Deploy to Vercel
 
@@ -60,3 +60,11 @@ All standings, scoring ranks, expected wins, streaks, rank swings, recent scorin
 - `tests/data.test.cjs`: dependency-free data tests (`node --test tests/data.test.cjs`).
 
 There is no hosted backend. Updating the two CSVs and redeploying is sufficient for the next completed regular-season week.
+
+## Weekly league experience
+
+The default homepage shows a recap of any completed week, matchup results, league leaders and ranking movement. Standings support historical snapshots, column sorting and season playback. The schedule simulator compares a team's actual weekly scores against other observed team schedules, swapping identities to avoid self-matchups. It includes all-play records, opponent scoring and weekly comparisons.
+
+The playoff view is a configurable scenario simulator, not official odds. No official playoff qualification rules or future schedule were supplied. Edit `data/league-config.json` to prefill the regular-season final week, playoff slots per qualification group, qualification mode (`conference` or `league`), and whether division winners are guaranteed a spot. Null values intentionally require user input. Populate `data/schedule.csv` with `week,team_id,opponent_id` for all remaining regular-season games; one row per matchup is enough. Alternatively, upload a CSV in the browser or explicitly choose random within-conference pairings. Future scores are sampled independently from each team's historical scores; results are seeded for repeatability, and rank uses wins plus half-credit ties, cumulative PF, then owner name. Record-only clinching/elimination bounds are conservative; division-winner rules disable those bounds. The simulator does not account for any other official tiebreakers, roster changes or byes.
+
+The existing seven analytics views remain available. The new calculations are isolated in `js/experience-data.js`, the UI in `js/experience.js`. Run `node --test tests/*.test.cjs` for the data tests.
