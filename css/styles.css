@@ -1,0 +1,59 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#172334;font:14px system-ui,-apple-system,sans-serif}
+header{padding:28px 32px 23px;background:#142436;color:white}
+header small{letter-spacing:1.5px;color:#b6c9dd;font-weight:700;font-size:11px}
+h1{font-size:30px;letter-spacing:-.7px;margin:8px 0 6px}
+header p{margin:0;color:#cbd8e6}
+main{max-width:1800px;margin:auto;padding:22px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:#fff;border:1px solid #d7dfe7;padding:10px 15px;border-radius:8px;color:#334155;font-weight:650}
+.tabs button.active{background:#142436;color:#fff;border-color:#142436}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;align-items:start}
+.panel{background:white;border:1px solid #dce2e8;border-radius:12px;overflow:hidden}
+.charthead{padding:19px 22px 0}
+.charthead h2{margin:0 0 5px;font-size:20px}
+.muted{color:#68778a;font-size:12px;line-height:1.5}
+.sidebar{padding:16px;position:sticky;top:10px}
+.sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sidehead h2{font-size:16px;margin:0}
+.smallbtn{border:1px solid #d3dce5;background:white;color:#334155;border-radius:7px;padding:7px 10px;font-weight:600;font-size:12px}
+input,select{width:100%;border:1px solid #d3dce5;background:white;border-radius:7px;padding:10px;margin:5px 0;color:#172334}
+.teamlist{max-height:670px;overflow:auto;margin-top:10px}
+.team{border:0;border-bottom:1px solid #edf0f3;background:white;display:flex;width:100%;text-align:left;align-items:center;gap:10px;padding:10px 7px;color:#172334;border-radius:6px}
+.team:hover{background:#f0f5fa}
+.team.selected{background:#e5effc;box-shadow:inset 3px 0 #2766b1}
+.team .rank{min-width:22px;color:#68778a;font-size:12px;text-align:right}
+.swatch{width:10px;height:10px;flex:none;border-radius:50%}
+.team .names{min-width:0;flex:1}
+.team strong{font-size:12px;display:block}
+.team .sub{font-size:11px;color:#63748a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.team .score{font-size:11px;color:#4b5b6c;white-space:nowrap}
+.selection{min-height:20px;padding-top:8px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;padding:0 20px 16px}
+.stat{border:1px solid #e0e6ed;border-radius:8px;padding:10px 12px}
+.stat strong{display:block;font-size:18px;margin-top:4px}
+.stat small{color:#63748a}
+.foot{margin:15px 0;color:#68778a;font-size:12px}
+.hint{padding:0 22px 14px;color:#63748a;font-size:12px}
+#chart{width:100%;min-height:900px}
+@media(max-width:900px){
+main{padding:12px}
+.layout{grid-template-columns:1fr}
+.sidebar{position:static;grid-row:1}
+.teamlist{max-height:220px}
+.sidebar{padding:12px}
+header{padding:20px}
+.charthead{padding:14px}
+#chart{min-height:900px}
+}
+
+[hidden]{display:none!important}
+#views{border-bottom:1px solid #d7dfe7;padding-bottom:14px;margin-bottom:17px}
+.analytics-panel{padding:23px}.analytics-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:14px}.analytics-head h2{font-size:23px;margin:0 0 6px}.analytics-head p{margin:0;max-width:760px}
+.analytics-controls{display:flex;gap:8px;flex-wrap:wrap;min-width:260px}.analytics-controls input{flex:1;min-width:150px}.analytics-controls select{width:auto;flex:1}
+.analytics-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0 20px}.analytics-cards:empty{display:none}.analytics-card{background:#f5f8fa;border:1px solid #dfe6ec;padding:14px;border-radius:8px}.analytics-card small,.analytics-card span{color:#627487;display:block;font-size:12px}.analytics-card strong{font-size:23px;display:block;margin:5px 0;color:#142436}
+.table-wrap{overflow:auto;max-height:1000px;border:1px solid #e0e6ed;border-radius:8px}.analytics-table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}.analytics-table th,.analytics-table td{text-align:right;padding:11px 12px;border-bottom:1px solid #e7edf2}.analytics-table th{position:sticky;top:0;background:#142436;color:#fff;z-index:2;font-size:11px}.analytics-table th button{font:inherit;color:inherit;border:0;background:transparent;padding:0;cursor:pointer}.analytics-table td:first-child,.analytics-table th:first-child{text-align:left}.analytics-table td.namecell,.analytics-table th.namecell{text-align:left}.analytics-table tbody tr:nth-child(even){background:#f7f9fb}.analytics-table tbody tr:hover{background:#edf4fa}.ownerlink{border:0;background:transparent;color:#164a84;font-weight:650;text-align:left;padding:0}.ownerlink:hover{text-decoration:underline}.ownerlink small{display:block;font-size:11px;color:#68778a;font-weight:400;margin-top:2px}.positive{color:#087f62;font-weight:650}.negative{color:#b83b43;font-weight:650}.a-note{font-size:12px;color:#68778a;margin:12px 0}.a-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}.a-options select{width:auto;max-width:100%}.a-options label{font-weight:600;color:#334155;font-size:12px}.heatmap th,.heatmap td{padding:8px 7px;text-align:center}.heatmap td.namecell,.heatmap th.namecell{position:sticky;left:0;background:white;z-index:1;min-width:172px}.heatmap th.namecell{background:#142436;z-index:3}.heatmap td.scorecell{cursor:default;font-size:12px;min-width:66px}.heatmap .ownerlink small{display:none}.heatkey{font-size:12px;color:#526477;margin:12px 0}.profile-title{font-size:18px;font-weight:700;margin:12px 0 4px}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.profile-chart{border:1px solid #e0e6ed;border-radius:8px;min-width:0}.profile-sub{font-size:12px;color:#68778a;margin-bottom:12px}
+@media(max-width:900px){.analytics-panel{padding:14px}.analytics-head{flex-direction:column;gap:8px}.analytics-controls{width:100%}.profile-grid{grid-template-columns:1fr}.analytics-table td,.analytics-table th{padding:9px 8px}}

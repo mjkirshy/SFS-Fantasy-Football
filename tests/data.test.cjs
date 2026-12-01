@@ -1,0 +1,10 @@
+const test=require('node:test'), assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm'), path=require('node:path');
+const root=path.resolve(__dirname,'..'), context=vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(root,'js/data.js'),'utf8'),context);
+const parse=s=>{context.input=s;return JSON.parse(vm.runInContext('JSON.stringify(parseCSV(input))',context));};
+const calculate=(m,r)=>{context.m=m;context.r=r;return JSON.parse(vm.runInContext('JSON.stringify(calculateSeasonStats(m,r))',context));};
+const teams=parse(fs.readFileSync(path.join(root,'data/teams.csv'),'utf8')), results=parse(fs.readFileSync(path.join(root,'data/results.csv'),'utf8'));
+test('CSV quotes, escaped quotes, commas and newlines',()=>assert.deepEqual(parse('a,b\r\n"a,b","say ""hello""\nworld"\r\n'),[{a:'a,b',b:'say "hello"\nworld'}]));
+test('every completed week has one rank per team and balanced wins and losses',()=>{const all=calculate(teams,results),N=Math.max(...results.map(r=>+r.week));assert.equal(all.length,teams.length);for(let j=0;j<N;j++){assert.equal(new Set(all.map(t=>t.rank[j])).size,all.length);assert.equal(new Set(all.map(t=>t.prank[j])).size,all.length);assert.equal(all.filter(t=>t.outcomes[j]==='W').length,all.filter(t=>t.outcomes[j]==='L').length);assert.ok(Math.abs(all.reduce((s,t)=>s+t.weeklyExpected[j],0)-all.length/2)<1e-8);}});
+test('reject incomplete or duplicated weeks and nonreciprocal scores',()=>{assert.throws(()=>calculate(teams,results.slice(1)),/incomplete/);assert.throws(()=>calculate(teams,[...results,results[0]]),/duplicate/);assert.throws(()=>calculate(teams,[{...results[0],points_for:'999.00'},...results.slice(1)]),/non-reciprocal/);});
+test('adding a completed week automatically extends every team series',()=>{const N=Math.max(...results.map(r=>+r.week));const next=results.filter(r=>+r.week===N).map(r=>({...r,week:String(N+1)}));const all=calculate(teams,[...results,...next]);for(const t of all){assert.equal(t.record.length,N+1);assert.equal(t.rank.length,N+1);assert.equal(t.points.length,N+1);assert.ok(Math.abs(t.points[N]-t.points[N-1]-t.weekly[N])<1e-8);}});
